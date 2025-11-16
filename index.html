@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Phanith — Sports Portfolio</title>
+  <meta name="description" content="Phanith — kabaddi, cricket, volleyball & running. Sports portfolio." />
+  <style>
+    :root{
+      --bg:#0f1724; --card:#0b1220; --muted:#9aa4b2; --accent:#ffb703; --glass: rgba(255,255,255,0.04);
+      --radius:14px; --maxw:1000px;
+      --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:var(--font-sans); background:linear-gradient(180deg,#071022 0%, #071a2a 100%); color:#e6eef6; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+      display:flex; align-items:center; justify-content:center; padding:32px;
+    }
+    .wrap{width:100%; max-width:var(--maxw)}
+
+    header{
+      display:flex; gap:16px; align-items:center; justify-content:space-between; margin-bottom:18px;
+    }
+    .brand{display:flex; gap:14px; align-items:center}
+    .avatar{
+      width:72px; height:72px; border-radius:12px; background:linear-gradient(135deg,var(--accent),#ff5a5f); display:grid; place-items:center; font-weight:700; color:#071022;
+      box-shadow:0 6px 24px rgba(0,0,0,0.5);
+    }
+    h1{font-size:1.5rem; margin:0}
+    p.lead{margin:0; color:var(--muted); font-size:0.95rem}
+
+    main{display:grid; grid-template-columns: 1fr 360px; gap:20px; align-items:start}
+
+    .card{background:var(--card); border-radius:var(--radius); padding:18px; box-shadow:0 6px 30px rgba(2,6,23,0.6);}
+
+    .about h2{margin:0 0 8px 0}
+    .sports{display:flex; gap:10px; flex-wrap:wrap}
+    .sport{
+      display:inline-flex; align-items:center; gap:10px; padding:8px 12px; background:var(--glass); border-radius:10px; color:var(--muted); font-weight:600;
+    }
+    .medal{display:inline-flex; align-items:center; gap:8px; background:linear-gradient(90deg,#ffd36b,#ffb703); color:#071022; padding:6px 10px; border-radius:999px; font-weight:700}
+
+    .gallery{display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin-top:12px}
+    .tile{height:90px; border-radius:10px; display:flex; align-items:center; justify-content:center; font-weight:700; color:#071022}
+    .tile.kabaddi{background:linear-gradient(180deg,#ffd6d6,#ffd0a8)}
+    .tile.cricket{background:linear-gradient(180deg,#bbf7d0,#86efac)}
+    .tile.volley{background:linear-gradient(180deg,#dbeafe,#bfdbfe)}
+    .tile.run{background:linear-gradient(180deg,#fbe4ff,#f5c6ff)}
+
+    aside .stats{display:flex; gap:12px; margin-bottom:14px}
+    .stat{flex:1; background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); padding:12px; border-radius:12px; text-align:center}
+    .stat strong{display:block; font-size:1.3rem}
+
+    .cta{display:flex; gap:10px; margin-top:12px}
+    button{cursor:pointer; border:0; padding:10px 12px; border-radius:10px; font-weight:700}
+    .btn-primary{background:var(--accent); color:#071022}
+    .btn-ghost{background:transparent; border:1px solid rgba(255,255,255,0.06); color:var(--muted)}
+
+    footer{margin-top:18px; text-align:center; color:var(--muted); font-size:0.9rem}
+
+    /* responsive */
+    @media (max-width:920px){main{grid-template-columns:1fr} .avatar{width:60px;height:60px} .wrap{padding:0 6px}}
+
+    /* small animations */
+    .pulse{animation:pulse 2.2s infinite}
+    @keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.03)}100%{transform:scale(1)}}
+
+    /* contact form */
+    form{display:flex; flex-direction:column; gap:8px}
+    input,textarea{background:transparent;border:1px solid rgba(255,255,255,0.06); padding:8px 10px; border-radius:8px;color:inherit}
+    textarea{min-height:80px}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="avatar">P</div>
+        <div>
+          <h1>Phanith</h1>
+          <p class="lead">Athlete • Kabaddi, Cricket, Volleyball & Runner</p>
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;align-items:center">
+        <div class="medal" title="Achievement">🥈 2nd Prize</div>
+        <button id="themeBtn" class="btn-ghost">Toggle Light</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="card about">
+        <h2>About Me</h2>
+        <p style="color:var(--muted);">Hi — I'm Phanith. I play kabaddi, cricket, volleyball and I also run. Below is a short showcase of my sports profile and achievements.</p>
+
+        <div style="margin-top:12px">
+          <h3 style="margin:0 0 8px 0">Sports</h3>
+          <div class="sports">
+            <span class="sport">🏹 Kabaddi</span>
+            <span class="sport">🏏 Cricket</span>
+            <span class="sport">🏐 Volleyball</span>
+            <span class="sport">🏃 Running</span>
+          </div>
+        </div>
+
+        <div class="gallery" aria-hidden="false">
+          <div class="tile kabaddi">Kabaddi</div>
+          <div class="tile cricket">Cricket</div>
+          <div class="tile volley">Volleyball</div>
+          <div class="tile run">Running</div>
+        </div>
+
+        <div style="margin-top:12px">
+          <h3 style="margin:0 0 8px 0">Achievements</h3>
+          <ul style="color:var(--muted); margin-top:6px">
+            <li>🥈 2nd Prize — Local Sports Meet</li>
+            <li>★ Represented school/club in multiple tournaments</li>
+            <li>★ Team player with strong defensive and sprint skills</li>
+          </ul>
+        </div>
+
+        <div style="margin-top:14px; display:flex; gap:10px">
+          <button class="btn-primary" onclick="copyProfile()">Copy Profile Text</button>
+          <button class="btn-ghost" onclick="downloadCard()">Download Card</button>
+        </div>
+
+      </section>
+
+      <aside>
+        <div class="card">
+          <h3 style="margin:0 0 12px 0">Quick Stats</h3>
+          <div class="stats">
+            <div class="stat"><strong>4</strong> Sports</div>
+            <div class="stat"><strong>2</strong> Major Prizes</div>
+            <div class="stat"><strong>6+</strong> Tournaments</div>
+          </div>
+
+          <h4 style="margin:0 0 8px 0">Contact</h4>
+          <form id="contactForm" onsubmit="handleContact(event)">
+            <input type="text" id="name" placeholder="Your name" required />
+            <input type="email" id="email" placeholder="Your email" required />
+            <textarea id="message" placeholder="Message"></textarea>
+            <div style="display:flex; gap:8px; margin-top:6px">
+              <button type="submit" class="btn-primary">Send</button>
+              <button type="button" class="btn-ghost" onclick="resetForm()">Reset</button>
+            </div>
+          </form>
+
+          <footer>
+            <small>Made with ❤️ — Share this page with your coach or friends.</small>
+          </footer>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script>
+    // Theme toggle (simple)
+    const btn = document.getElementById('themeBtn');
+    let light = false;
+    btn.addEventListener('click', ()=>{
+      light = !light;
+      if(light){
+        document.documentElement.style.setProperty('--bg', '#fbfbfb');
+        document.body.style.background = 'linear-gradient(180deg,#f8fafc,#eef2f7)';
+        document.body.style.color = '#0b1220';
+        btn.textContent = 'Toggle Dark';
+      } else {
+        document.documentElement.style.setProperty('--bg', '#0f1724');
+        document.body.style.background = 'linear-gradient(180deg,#071022,#071a2a)';
+        document.body.style.color = '#e6eef6';
+        btn.textContent = 'Toggle Light';
+      }
+    });
+
+    function copyProfile(){
+      const text = `Phanith — Athlete\nSports: Kabaddi, Cricket, Volleyball, Running\nAchievement: 2nd Prize (Local sports meet)`;
+      navigator.clipboard?.writeText(text).then(()=>{
+        alert('Profile copied to clipboard!');
+      },()=>alert('Unable to copy — your browser may block clipboard access.'));
+    }
+
+    function downloadCard(){
+      const card = document.querySelector('.about').outerHTML;
+      const blob = new Blob([card],{type:'text/html'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'phanith-card.html';
+      document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+    }
+
+    function handleContact(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+      // For demo: just show success message. Replace this with a real endpoint when needed.
+      alert(`Thanks ${name}! (demo) Your message was received — we'll contact ${email} if needed.`);
+      e.target.reset();
+    }
+    function resetForm(){ document.getElementById('contactForm').reset(); }
+  </script>
+</body>
+</html>
